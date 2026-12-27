@@ -1,136 +1,42 @@
-<!-- Improved compatibility of back to top link: See: https://github.com/othneildrew/Best-README-Template/pull/73 -->
+<img src="docs/banner.webp" alt="Multiple Disease Prediction banner">
 
-<a name="readme-top"></a>
+# Multiple Disease Prediction
 
-<!--
-*** Thanks for checking out the Best-README-Template. If you have a suggestion
-*** that would make this better, please fork the repo and create a pull request
-*** or simply open an issue with the tag "enhancement".
-*** Don't forget to give the project a star!
-*** Thanks again! Now go create something AMAZING! :D
--->
-<!-- PROJECT LOGO -->
-<br />
-<div align="center">
-  <a href="https://github.com/SakethKanchi/Multiple_Disease_Prediction">
-    <img src="./Images/logo.png" alt="Logo" width="80" height="80">
-  </a>
+A Streamlit learning project that runs saved scikit-learn classifiers for diabetes, heart disease, and Parkinson's disease. It is not medical advice.
 
-<h3 align="center">Multiple Disease Prediction Using Machine Learning Models</h3>
+![Diabetes page with one sample row filled in and its prediction](docs/diabetes.webp)
 
-  <p align="center">
-    Disease prediction using Python, Streamlit and Data from Kaggle.
-    <br />
-    <a href="https://github.com/SakethKanchi/Multiple_Disease_Prediction"><strong>Explore the docs »</strong></a>
-    <br />
-    <br />
-    <a href="https://github.com/SakethKanchi/Multiple_Disease_Prediction">View Demo</a>
-    ·
-    <a href="https://github.com/SakethKanchi/Multiple_Disease_Prediction/issues">Report Bug</a>
-    ·
-    <a href="https://github.com/SakethKanchi/Multiple_Disease_Prediction/issues">Request Feature</a>
-  </p>
-</div>
+## Features
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ol>
-</details>
+- Choose a model from the sidebar and enter the measurements it expects.
+- See the model's predicted class without retraining it.
+- Open the home page even when the optional animation is unavailable.
 
-<!-- ABOUT THE PROJECT -->
+## How it works
 
-## About The Project
+Each form passes inputs in the order used for training. The diabetes form recreates the scaler from the training notebook and applies it before prediction. The other models use the inputs directly.
 
-[![Product Name Screen Shot][product-screenshot]](https://github.com/SakethKanchi/Multiple_Disease_Prediction.git)
+## Run it
 
-### Built With
+From the repository root, with [uv](https://docs.astral.sh/uv/) installed:
 
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
+```sh
+uv venv --python 3.11 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -m streamlit run app.py
+```
 
-<!-- GETTING STARTED -->
+Open the local URL printed in the terminal. To try all three forms with sample rows, run `.venv/bin/python -m unittest -v test_app`.
 
-## Getting Started
+## Project structure
 
-This is an example of how you may give instructions on setting up your project locally.
-To get a local copy up and running follow these simple example steps.
+- `app.py`: Streamlit forms, preprocessing, and inference.
+- `Diabetes/`, `Heart/`, and `Parkinsons/`: CSVs, training notebooks, and saved classifiers.
 
-### Installation
+## Limits
 
-1. Download and install [anaconda3](https://www.anaconda.com/download)
-2. Clone the repo
-   ```sh
-   git clone https://github.com/SakethKanchi/Multiple_Disease_Prediction.git
-   ```
-3. Install required packages
-   ```sh
-   conda install --file MachineLearning.yaml
-   ```
+The models are for learning and have not been validated for medical use. The heart model was saved with scikit-learn 1.2.1; the other two were saved with 1.2.2. The shared 1.2.2 environment loads all three, with a version warning for the heart model. Only load trusted pickle files.
 
-<!-- ROADMAP -->
+## Credits
 
-## Roadmap
-
-- 📝 Host the project
-- 📝 Add more diseases
-- 📝 Improve UI/UX
-
-See the [open issues](https://github.com/SakethKanchi/Multiple_Disease_Prediction/issues) for a full list of proposed features (and known issues).
-
-<!-- CONTRIBUTING -->
-
-## Contributing
-
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
-Don't forget to give the project a star! Thanks again!
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-<!-- CONTACT -->
-
-## Contact
-
-Saketh Kanchi - sakethkanchi3@gmail.com
-
-Project Link: [https://github.com/SakethKanchi/Multiple_Disease_Prediction](https://github.com/SakethKanchi/Multiple_Disease_Prediction)
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-
-[contributors-shield]: https://img.shields.io/github/contributors/SakethKanchi/Multiple_Disease_Prediction.svg?style=for-the-badge
-[contributors-url]: https://github.com/SakethKanchi/Multiple_Disease_Prediction/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/SakethKanchi/Multiple_Disease_Prediction.svg?style=for-the-badge
-[forks-url]: https://github.com/SakethKanchi/Multiple_Disease_Prediction/network/members
-[stars-shield]: https://img.shields.io/github/stars/SakethKanchi/Multiple_Disease_Prediction.svg?style=for-the-badge
-[stars-url]: https://github.com/SakethKanchi/Multiple_Disease_Prediction/stargazers
-[issues-shield]: https://img.shields.io/github/issues/SakethKanchi/Multiple_Disease_Prediction.svg?style=for-the-badge
-[issues-url]: https://github.com/SakethKanchi/Multiple_Disease_Prediction/issues
-[license-shield]: https://img.shields.io/github/license/SakethKanchi/Multiple_Disease_Prediction.svg?style=for-the-badge
-[license-url]: https://github.com/SakethKanchi/Multiple_Disease_Prediction/blob/master/LICENSE.txt
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://www.linkedin.com/in/saketh-kanchi-375981221/
-[product-screenshot]: ./Images/default.jpg
+The notebooks link to the [Pima diabetes](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database), [heart disease](https://www.kaggle.com/datasets/johnsmith88/heart-disease-dataset), and [Parkinson's](https://www.kaggle.com/datasets/thecansin/parkinsons-data-set) datasets on Kaggle.
