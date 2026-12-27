@@ -1,0 +1,8 @@
+numpy<2
+pandas
+# PyArrow 26 requires NumPy 2, which is incompatible with these models' scikit-learn version.
+pyarrow<26
+requests
+scikit-learn==1.2.2
+streamlit>=1.28,<2
+streamlit-lottie
